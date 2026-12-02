@@ -1,24 +1,25 @@
+import os
+import psycopg2
 
-import mysql.connector
+from psycopg2.extras import RealDictCursor
 
 
 def get_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="bhavani1234",
-        database="StudentDB"
-    )
+    database_url = os.environ.get("DATABASE_URL")
+
+    if not database_url:
+        raise Exception("DATABASE_URL is not configured in Render")
+
+    return psycopg2.connect(database_url)
 
 
 def create_table():
-
     conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS students (
-            id INT AUTO_INCREMENT PRIMARY KEY,
+            id SERIAL PRIMARY KEY,
             name VARCHAR(100) NOT NULL,
             usn VARCHAR(50) UNIQUE NOT NULL,
             email VARCHAR(100),
@@ -32,12 +33,7 @@ def create_table():
     """)
 
     conn.commit()
-
     cursor.close()
     conn.close()
 
-    print("Student Table Created Successfully!")
-
-
-if __name__ == "__main__":
-    create_table()
+    print("PostgreSQL Student Table Created Successfully!")

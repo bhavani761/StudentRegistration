@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: block;
+            background: #667eea;
+            color: white;
+            padding: 14px;
+            margin: 15px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Registration System</h1>
+
+        <p>Welcome to Student Registration and Search Portal.</p>
+
+        <a href="{{ url_for('register') }}" class="btn">
+            Student Registration
+        </a>
+
+        <a href="{{ url_for('search') }}" class="btn">
+            Search Student
+        </a>
+
+        <a href="{{ url_for('students') }}" class="btn">
+            View All Students
+        </a>
+
+    </div>
+
+</body>
+</html>

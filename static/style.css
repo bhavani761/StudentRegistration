@@ -1,0 +1,85 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    padding: 25px;
+}
+
+.container {
+    background: white;
+    width: 500px;
+    max-width: 100%;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #563d7c;
+}
+
+p {
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+textarea {
+    height: 90px;
+}
+
+button, .btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover, .btn:hover {
+    background: #764ba2;
+}
+
+.student-card {
+    background: #f1f1ff;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    color: green;
+    text-align: center;
+}
+
+.error {
+    color: red;
+    text-align: center;
+}

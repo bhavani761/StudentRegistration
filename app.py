@@ -1,6 +1,5 @@
 
 import os
-import pymysql
 
 from flask import (
     Flask,
@@ -44,7 +43,6 @@ DEPARTMENTS = [
     "Cyber Security",
     "Data Science",
     "Robotics and Automation",
-    "Mechatronics Engineering",
     "Mining Engineering",
     "Petroleum Engineering",
     "Environmental Engineering",
@@ -54,7 +52,6 @@ DEPARTMENTS = [
 
 # DEPARTMENT DETAILS
 DEPARTMENT_PAGES = {
-
     "cse": {
         "name": "Computer Science and Engineering",
         "short": "CSE",
@@ -80,28 +77,7 @@ DEPARTMENT_PAGES = {
         "name": "Information Science and Engineering",
         "short": "ISE",
         "icon": "🌐",
-        "description": "Explore information systems, databases and networking."
-    },
-
-    "ece": {
-        "name": "Electronics and Communication Engineering",
-        "short": "ECE",
-        "icon": "📡",
-        "description": "Explore electronics and communication systems."
-    },
-
-    "eee": {
-        "name": "Electrical and Electronics Engineering",
-        "short": "EEE",
-        "icon": "⚡",
-        "description": "Learn electrical systems and power engineering."
-    },
-
-    "mechanical": {
-        "name": "Mechanical Engineering",
-        "short": "ME",
-        "icon": "⚙️",
-        "description": "Explore manufacturing, mechanical systems and design."
+        "description": "Explore information systems, software and modern computing technologies."
     },
 
     "civil": {
@@ -116,10 +92,10 @@ DEPARTMENT_PAGES = {
 # DATABASE INITIALIZATION
 try:
     create_table()
-    print("MySQL database connected successfully!")
+    print("PostgreSQL database connected successfully!")
 
 except Exception as e:
-    print("Database connection error:", e)
+    print("PostgreSQL database connection error:", repr(e))
 
 
 # HOME
@@ -179,9 +155,7 @@ def register():
         dob = request.form.get("dob", "").strip()
         gender = request.form.get("gender", "").strip()
 
-        department = request.form.get(
-            "department", ""
-        ).strip()
+        department = request.form.get("department", "").strip()
 
         tenth_percentage = request.form.get(
             "tenth_percentage", ""
@@ -199,17 +173,9 @@ def register():
             "puc_percentage", ""
         ).strip()
 
-        category = request.form.get(
-            "category", ""
-        ).strip()
-
-        nationality = request.form.get(
-            "nationality", ""
-        ).strip()
-
-        address = request.form.get(
-            "address", ""
-        ).strip()
+        category = request.form.get("category", "").strip()
+        nationality = request.form.get("nationality", "").strip()
+        address = request.form.get("address", "").strip()
 
         parent_name = request.form.get(
             "parent_name", ""
@@ -226,7 +192,6 @@ def register():
         aadhaar_last4 = request.form.get(
             "aadhaar_last4", ""
         ).strip()
-
 
         required_fields = [
             name,
@@ -247,16 +212,9 @@ def register():
             parent_phone
         ]
 
-
         if not all(required_fields):
-
-            flash(
-                "Please fill all required fields!",
-                "error"
-            )
-
+            flash("Please fill all required fields!", "error")
             return redirect(url_for("register"))
-
 
         try:
 
@@ -270,38 +228,29 @@ def register():
                 raise ValueError
 
             if kcet_rank:
-
                 kcet_rank = int(kcet_rank)
 
                 if kcet_rank < 1:
                     raise ValueError
-
             else:
                 kcet_rank = None
-
 
             if aadhaar_last4 and (
                 len(aadhaar_last4) != 4
                 or not aadhaar_last4.isdigit()
             ):
-
                 flash(
                     "Enter exactly 4 digits for Aadhaar last digits.",
                     "error"
                 )
-
                 return redirect(url_for("register"))
 
-
         except ValueError:
-
             flash(
                 "Check your percentages, KCET rank and Aadhaar last digits.",
                 "error"
             )
-
             return redirect(url_for("register"))
-
 
         conn = None
 
@@ -317,14 +266,11 @@ def register():
                 )
 
                 if cursor.fetchone():
-
                     flash(
                         "This email is already registered!",
                         "error"
                     )
-
                     return redirect(url_for("register"))
-
 
                 cursor.execute(
                     "SELECT id FROM students WHERE phone = %s",
@@ -332,14 +278,11 @@ def register():
                 )
 
                 if cursor.fetchone():
-
                     flash(
                         "This phone number is already registered!",
                         "error"
                     )
-
                     return redirect(url_for("register"))
-
 
                 cursor.execute("""
                     INSERT INTO students (
@@ -364,14 +307,12 @@ def register():
                         usn,
                         semester
                     )
-
                     VALUES (
                         %s, %s, %s, %s, %s,
                         %s, %s, %s, %s, %s,
                         %s, %s, %s, %s, %s,
                         %s, %s, %s, NULL, NULL
                     )
-
                 """, (
                     name,
                     last_name,
@@ -393,7 +334,6 @@ def register():
                     aadhaar_last4 or None
                 ))
 
-
             conn.commit()
 
             flash(
@@ -402,7 +342,6 @@ def register():
             )
 
             return redirect(url_for("students"))
-
 
         except Exception as e:
 
@@ -418,12 +357,10 @@ def register():
 
             return redirect(url_for("register"))
 
-
         finally:
 
             if conn:
                 conn.close()
-
 
     return render_template(
         "register.html",
@@ -451,15 +388,12 @@ def students():
 
             student_records = cursor.fetchall()
 
-        print("STUDENT LIST DATABASE: studentdb")
-        print("TOTAL STUDENTS:", len(student_records))
-        print("STUDENT RECORDS:", student_records)
+        print("PostgreSQL student records:", len(student_records))
 
         return render_template(
             "students.html",
             students=student_records
         )
-
 
     except Exception as e:
 
@@ -474,7 +408,6 @@ def students():
             "students.html",
             students=[]
         )
-
 
     finally:
 
@@ -508,14 +441,11 @@ def search():
                 cursor.execute("""
                     SELECT *
                     FROM students
-
-                    WHERE name LIKE %s
-                    OR last_name LIKE %s
-                    OR email LIKE %s
+                    WHERE name ILIKE %s
+                    OR last_name ILIKE %s
+                    OR email ILIKE %s
                     OR phone LIKE %s
-
                     ORDER BY id ASC
-
                 """, (
                     f"%{search_value}%",
                     f"%{search_value}%",
@@ -524,7 +454,6 @@ def search():
                 ))
 
                 student_records = cursor.fetchall()
-
 
         except Exception as e:
 
@@ -535,12 +464,10 @@ def search():
                 "error"
             )
 
-
         finally:
 
             if conn:
                 conn.close()
-
 
     return render_template(
         "search.html",
@@ -561,17 +488,13 @@ def student(student_id):
 
         with conn.cursor() as cursor:
 
-            cursor.execute(
-                """
+            cursor.execute("""
                 SELECT *
                 FROM students
                 WHERE id = %s
-                """,
-                (student_id,)
-            )
+            """, (student_id,))
 
             student_record = cursor.fetchone()
-
 
         if student_record:
 
@@ -580,14 +503,8 @@ def student(student_id):
                 student=student_record
             )
 
-
-        flash(
-            "Student not found!",
-            "error"
-        )
-
+        flash("Student not found!", "error")
         return redirect(url_for("students"))
-
 
     except Exception as e:
 
@@ -599,7 +516,6 @@ def student(student_id):
         )
 
         return redirect(url_for("students"))
-
 
     finally:
 

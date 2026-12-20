@@ -1,187 +1,221 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Records | RIT Hassan</title>
 
-    <title>All Students | Student Management System</title>
+<style>
+* { box-sizing: border-box; }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f0ff;
+    margin: 0;
+    color: #29264a;
+}
 
-        body {
-            background: #f0f2ff;
-            padding: 30px 15px;
-        }
+nav {
+    background: linear-gradient(120deg,#312e81,#7c3aed);
+    padding: 17px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
 
-        .container {
-            max-width: 1250px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
 
-        h1 {
-            text-align: center;
-            color: #764ba2;
-            margin-bottom: 10px;
-        }
+.container {
+    width: 96%;
+    max-width: 1500px;
+    margin: 35px auto;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #777;
-            margin-bottom: 25px;
-        }
+h1 {
+    text-align: center;
+    color: #5633ba;
+}
 
-        .table-wrapper {
-            overflow-x: auto;
-        }
+.total {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    margin: 22px 0;
+    border-radius: 12px;
+    color: #6d28d9;
+    font-size: 21px;
+    font-weight: bold;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 950px;
-        }
+.table-box {
+    overflow-x: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+}
 
-        th {
-            background: #764ba2;
-            color: white;
-            padding: 14px;
-        }
+table {
+    width: 100%;
+    min-width: 1900px;
+    border-collapse: collapse;
+}
 
-        td {
-            padding: 12px;
-            text-align: center;
-            border-bottom: 1px solid #ddd;
-        }
+th {
+    background: #4f46e5;
+    color: white;
+    padding: 13px;
+}
 
-        tr:hover {
-            background: #f5f0ff;
-        }
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    font-size: 13px;
+}
 
-        .empty {
-            text-align: center;
-            padding: 30px;
-            color: #777;
-        }
+.view {
+    background: #6d28d9;
+    color: white;
+    padding: 8px 12px;
+    text-decoration: none;
+    border-radius: 5px;
+}
 
-        .buttons {
-            text-align: center;
-            margin-top: 25px;
-        }
+.empty {
+    text-align: center;
+    padding: 35px;
+}
 
-        .buttons a {
-            display: inline-block;
-            padding: 12px 22px;
-            margin: 5px;
-            background: #764ba2;
-            color: white;
-            text-decoration: none;
-            border-radius: 7px;
-        }
+.actions {
+    text-align: center;
+    margin: 25px;
+}
 
-        .buttons a:hover {
-            background: #5b3280;
-        }
-
-        .count {
-            margin-bottom: 15px;
-            color: #555;
-            font-weight: bold;
-        }
-    </style>
-
+.actions a {
+    display: inline-block;
+    background: #4f46e5;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 7px;
+    margin: 5px;
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<nav>
+<a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('about') }}">About</a>
+<a href="{{ url_for('departments') }}">Departments</a>
+<a href="{{ url_for('admission') }}">Admission</a>
+<a href="{{ url_for('register') }}">Registration</a>
+<a href="{{ url_for('students') }}">Student List</a>
+<a href="{{ url_for('search') }}">Search Student</a>
+<a href="{{ url_for('contact') }}">Contact</a>
+</nav>
 
-        <h1>🎓 All Student Records</h1>
+<div class="container">
 
-        <p class="subtitle">
-            Student Management System
-        </p>
+<h1>🎓 All Student Admission Records</h1>
 
-        <div class="count">
-            Total Students: {{ students|length }}
-        </div>
+<p style="text-align:center">
+Rajeev Institute of Technology, Hassan
+</p>
 
-        <div class="table-wrapper">
+<div class="total">
+Total Students: {{ students|length }}
+</div>
 
-            <table>
+<div class="table-box">
 
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>USN</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Department</th>
-                        <th>Semester</th>
-                        <th>Gender</th>
-                        <th>DOB</th>
-                        <th>Address</th>
-                    </tr>
-                </thead>
+<table>
 
-                <tbody>
+<thead>
+<tr>
+<th>ID</th>
+<th>First Name</th>
+<th>Last Name</th>
+<th>Email</th>
+<th>Student Phone</th>
+<th>Department</th>
+<th>10th %</th>
+<th>PUC College</th>
+<th>PUC Stream</th>
+<th>PUC %</th>
+<th>Gender</th>
+<th>DOB</th>
+<th>Category</th>
+<th>Nationality</th>
+<th>Parent Name</th>
+<th>Parent Phone</th>
+<th>Address</th>
+<th>Action</th>
+</tr>
+</thead>
 
-                    {% for student in students %}
+<tbody>
 
-                    <tr>
-                        <td>{{ student.id }}</td>
-                        <td>{{ student.name }}</td>
-                        <td>{{ student.usn }}</td>
-                        <td>{{ student.email }}</td>
-                        <td>{{ student.phone }}</td>
-                        <td>{{ student.department }}</td>
-                        <td>{{ student.semester }}</td>
-                        <td>{{ student.gender }}</td>
-                        <td>{{ student.dob }}</td>
-                        <td>{{ student.address }}</td>
-                    </tr>
+{% for student in students %}
 
-                    {% else %}
+<tr>
+<td>{{ student.id }}</td>
+<td>{{ student.name }}</td>
+<td>{{ student.last_name or '-' }}</td>
+<td>{{ student.email }}</td>
+<td>{{ student.phone }}</td>
+<td>{{ student.department }}</td>
+<td>{{ student.tenth_percentage }}%</td>
+<td>{{ student.puc_college }}</td>
+<td>{{ student.puc_stream }}</td>
+<td>{{ student.puc_percentage }}%</td>
+<td>{{ student.gender }}</td>
+<td>{{ student.dob }}</td>
+<td>{{ student.category }}</td>
+<td>{{ student.nationality }}</td>
+<td>{{ student.parent_name }}</td>
+<td>{{ student.parent_phone }}</td>
+<td>{{ student.address }}</td>
 
-                    <tr>
-                        <td colspan="10" class="empty">
-                            No Student Records Found!
-                        </td>
-                    </tr>
+<td>
+<a class="view"
+href="{{ url_for('student', student_id=student.id) }}">
+View
+</a>
+</td>
 
-                    {% endfor %}
+</tr>
 
-                </tbody>
+{% else %}
 
-            </table>
+<tr>
+<td colspan="18" class="empty">
+No Student Records Found!
+</td>
+</tr>
 
-        </div>
+{% endfor %}
 
-        <div class="buttons">
+</tbody>
+</table>
 
-            <a href="{{ url_for('home') }}">Home</a>
+</div>
 
-            <a href="{{ url_for('register') }}">
-                Add New Student
-            </a>
+<div class="actions">
+<a href="{{ url_for('register') }}">➕ Add New Student</a>
+<a href="{{ url_for('search') }}">🔍 Search Student</a>
+<a href="{{ url_for('home') }}">🏠 Home</a>
+</div>
 
-            <a href="{{ url_for('search') }}">
-                Search Student
-            </a>
-
-        </div>
-
-    </div>
+</div>
 
 </body>
 </html>

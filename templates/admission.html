@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admissions | Rajeev Institute of Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7ff;
+    color: #26334d;
+}
+
+/* HEADER */
+
+header {
+    background: #101d3b;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    font-size: 21px;
+}
+
+header p {
+    font-size: 12px;
+    color: #bdc9e6;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #64e5ff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    background:
+    linear-gradient(90deg, rgba(8,18,48,.9), rgba(15,45,95,.45)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px 9%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tag {
+    display: inline-block;
+    background: #00c9e8;
+    color: #102342;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 52px);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e3edff;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: 55px auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h2 {
+    color: #142c59;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #75809a;
+}
+
+/* INTRO */
+
+.intro {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    box-shadow: 0 8px 30px rgba(30,50,100,.08);
+}
+
+.intro img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.intro h2 {
+    color: #17458c;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #626d82;
+    line-height: 1.9;
+}
+
+/* COURSE CARDS */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 17px;
+    text-align: center;
+    border-bottom: 4px solid #168bd2;
+    box-shadow: 0 6px 22px rgba(30,50,100,.07);
+    transition: .3s;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(30,50,100,.14);
+}
+
+.course-card .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.course-card h3 {
+    color: #17458c;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.course-card p {
+    color: #75809a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* PROCESS */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.process-card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(30,50,100,.07);
+    transition: .3s;
+}
+
+.process-card:hover {
+    transform: translateY(-6px);
+}
+
+.process-card span {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    background: #dff5ff;
+    color: #087ebc;
+    border-radius: 50%;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.process-card h3 {
+    color: #17458c;
+    margin-bottom: 10px;
+}
+
+.process-card p {
+    color: #75809a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ELIGIBILITY */
+
+.eligibility {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(30,50,100,.07);
+}
+
+.eligibility h3 {
+    color: #17458c;
+    margin-bottom: 15px;
+}
+
+.eligibility ul {
+    padding-left: 22px;
+}
+
+.eligibility li {
+    color: #626d82;
+    line-height: 2;
+}
+
+/* CTA */
+
+.cta {
+    background: linear-gradient(120deg, #142c59, #087ebc);
+    color: white;
+    padding: 50px 25px;
+    text-align: center;
+    border-radius: 20px;
+    margin-top: 60px;
+}
+
+.cta h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #e2f5ff;
+    line-height: 1.8;
+}
+
+.apply-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #ffc107;
+    color: #142c59;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.apply-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 60px;
+    padding: 25px;
+    background: #101d3b;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div>
+        <h2>Rajeev Institute of Technology</h2>
+        <p>Hassan, Karnataka</p>
+    </div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('departments') }}">Departments</a>
+        <a href="{{ url_for('admission') }}">Admission</a>
+        <a href="{{ url_for('register') }}">Registration</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">ADMISSIONS OPEN</span>
+
+        <h1>Build Your Future With Us!</h1>
+
+        <p>
+            Take the first step towards your engineering career.
+            Discover opportunities, develop your skills and
+            turn your dreams into achievements.
+        </p>
+
+    </div>
+
+</section>
+
+<main class="container">
+
+    <!-- INTRODUCTION -->
+
+    <div class="heading">
+        <h2>Welcome to Admissions</h2>
+        <p>Your journey towards excellence begins here.</p>
+    </div>
+
+    <section class="intro">
+
+        <div>
+            <h2>Start Your Engineering Journey</h2>
+
+            <p>
+                Rajeev Institute of Technology, Hassan provides
+                an environment for students to learn, innovate
+                and develop their technical knowledge.
+            </p>
+
+            <p style="margin-top:15px;">
+                Explore engineering programmes and take the
+                next step towards your academic and professional goals.
+            </p>
+        </div>
+
+        <img
+        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85"
+        alt="College students learning together">
+
+    </section>
+
+    <!-- COURSES -->
+
+    <div class="heading" style="margin-top:65px;">
+        <h2>Our Engineering Programmes</h2>
+        <p>Explore different fields of engineering.</p>
+    </div>
+
+    <section class="course-grid">
+
+        <div class="course-card">
+            <div class="icon">💻</div>
+            <h3>Computer Science</h3>
+            <p>Programming, software development and computing.</p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">🤖</div>
+            <h3>AI & Machine Learning</h3>
+            <p>Artificial intelligence and intelligent systems.</p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">📊</div>
+            <h3>AI & Data Science</h3>
+            <p>Data analytics and intelligent decision-making.</p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">🌐</div>
+            <h3>Information Science</h3>
+            <p>Information systems and modern technologies.</p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">📡</div>
+            <h3>Electronics & Communication</h3>
+            <p>Electronics and communication technologies.</p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">⚡</div>
+            <h3>Electrical & Electronics</h3>
+            <p>Electrical systems and power technologies.</p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">⚙️</div>
+            <h3>Mechanical Engineering</h3>
+            <p>Machines, design and manufacturing.</p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">🏗️</div>
+            <h3>Civil Engineering</h3>
+            <p>Construction and infrastructure development.</p>
+        </div>
+
+    </section>
+
+    <!-- ADMISSION PROCESS -->
+
+    <div class="heading" style="margin-top:70px;">
+        <h2>Admission Process</h2>
+        <p>Follow these steps to begin your application.</p>
+    </div>
+
+    <section class="process-grid">
+
+        <div class="process-card">
+            <span>1</span>
+            <h3>Explore Courses</h3>
+            <p>Choose an engineering programme that matches your interests.</p>
+        </div>
+
+        <div class="process-card">
+            <span>2</span>
+            <h3>Check Eligibility</h3>
+            <p>Review the applicable admission and eligibility requirements.</p>
+        </div>
+
+        <div class="process-card">
+            <span>3</span>
+            <h3>Apply Online</h3>
+            <p>Complete the student registration form with accurate details.</p>
+        </div>
+
+        <div class="process-card">
+            <span>4</span>
+            <h3>Admission Guidance</h3>
+            <p>Contact the college for further admission information.</p>
+        </div>
+
+    </section>
+
+    <!-- ELIGIBILITY -->
+
+    <div class="heading" style="margin-top:70px;">
+        <h2>Eligibility Requirements</h2>
+        <p>Important information for aspiring students.</p>
+    </div>
+
+    <section class="eligibility">
+
+        <h3>Undergraduate Engineering Admission</h3>
+
+        <ul>
+            <li>Students should have completed PUC / Class 12 or an equivalent qualification.</li>
+
+            <li>Physics and Mathematics are generally required, along with an eligible additional subject.</li>
+
+            <li>Admission is subject to applicable entrance examination, eligibility and counselling rules.</li>
+
+            <li>Diploma candidates may explore eligible lateral-entry admission routes.</li>
+
+            <li>Students should verify current requirements with the college admission office.</li>
+        </ul>
+
+    </section>
+
+    <!-- CTA -->
+
+    <section class="cta">
+
+        <h2>Ready to Begin Your Journey?</h2>
+
+        <p>
+            Your future starts with one step.
+            Apply today and explore your opportunities!
+        </p>
+
+        <a href="{{ url_for('register') }}" class="apply-btn">
+            Apply / Student Registration →
+        </a>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 Rajeev Institute of Technology, Hassan.
+        All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>
+

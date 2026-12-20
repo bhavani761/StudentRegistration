@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | Rajeev Institute of Technology</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #24344d;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 21px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffc107;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #102b50, #2465a5);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .department-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            border-bottom: 4px solid #2465a5;
+        }
+
+        .department-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .department-icon {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .department-card h3 {
+            color: #102b50;
+            font-size: 19px;
+            min-height: 50px;
+            margin-bottom: 22px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background: #102b50;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover {
+            background: #ffc107;
+            color: #102b50;
+        }
+
+        footer {
+            background: #102b50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h2>Rajeev Institute of Technology</h2>
+        <p>Hassan, Karnataka</p>
+    </div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('departments') }}">Departments</a>
+        <a href="{{ url_for('admission') }}">Admission</a>
+        <a href="{{ url_for('register') }}">Registration</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Our Engineering Departments</h1>
+    <p>Discover Your Passion, Develop Your Skills and Build Your Future.</p>
+</section>
+
+<main class="container">
+
+    <section class="department-grid">
+
+        <div class="department-card">
+            <div class="department-icon">💻</div>
+            <h3>Computer Science and Engineering</h3>
+            <a class="explore-btn" href="{{ url_for('department_detail', slug='cse') }}">Explore Department →</a>
+        </div>
+
+        <div class="department-card">
+            <div class="department-icon">🤖</div>
+            <h3>Artificial Intelligence and Machine Learning</h3>
+            <a class="explore-btn" href="{{ url_for('department_detail', slug='aiml') }}">Explore Department →</a>
+        </div>
+
+        <div class="department-card">
+            <div class="department-icon">📊</div>
+            <h3>Artificial Intelligence and Data Science</h3>
+            <a class="explore-btn" href="{{ url_for('department_detail', slug='aids') }}">Explore Department →</a>
+        </div>
+
+        <div class="department-card">
+            <div class="department-icon">🌐</div>
+            <h3>Information Science and Engineering</h3>
+            <a class="explore-btn" href="{{ url_for('department_detail', slug='ise') }}">Explore Department →</a>
+        </div>
+
+        <div class="department-card">
+            <div class="department-icon">📡</div>
+            <h3>Electronics and Communication Engineering</h3>
+            <a class="explore-btn" href="{{ url_for('department_detail', slug='ece') }}">Explore Department →</a>
+        </div>
+
+        <div class="department-card">
+            <div class="department-icon">⚡</div>
+            <h3>Electrical and Electronics Engineering</h3>
+            <a class="explore-btn" href="{{ url_for('department_detail', slug='eee') }}">Explore Department →</a>
+        </div>
+
+        <div class="department-card">
+            <div class="department-icon">⚙️</div>
+            <h3>Mechanical Engineering</h3>
+            <a class="explore-btn" href="{{ url_for('department_detail', slug='mechanical') }}">Explore Department →</a>
+        </div>
+
+        <div class="department-card">
+            <div class="department-icon">🏗️</div>
+            <h3>Civil Engineering</h3>
+            <a class="explore-btn" href="{{ url_for('department_detail', slug='civil') }}">Explore Department →</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Rajeev Institute of Technology, Hassan. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

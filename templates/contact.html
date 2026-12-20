@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Rajeev Institute of Technology</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6ff;
+            color: #252b45;
+        }
+
+        nav {
+            background: #172554;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: white;
+            font-size: 21px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #312e81, #6366f1);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+        }
+
+        .info, .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        h2 {
+            color: #3730a3;
+            margin-bottom: 20px;
+        }
+
+        .info p {
+            margin: 18px 0;
+            line-height: 1.8;
+        }
+
+        .info a {
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .info a:hover {
+            text-decoration: underline;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #312e81;
+        }
+
+        .flash {
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <h2>Rajeev Institute of Technology</h2>
+
+    <div>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('departments') }}">Departments</a>
+        <a href="{{ url_for('admission') }}">Admission</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Contact Us</h1>
+    <p>We are happy to hear from you!</p>
+</section>
+
+<!-- CONTACT CONTENT -->
+<div class="container">
+
+    <!-- COLLEGE DETAILS -->
+    <div class="info">
+
+        <h2>Get in Touch</h2>
+
+        <p>
+            🏫 <strong>College:</strong><br>
+            Rajeev Institute of Technology
+        </p>
+
+        <p>
+            📍 <strong>Location:</strong><br>
+            Hassan, Karnataka, India
+        </p>
+
+        <p>
+            📧 <strong>Email:</strong><br>
+            General Enquiries:
+            <a href="mailto:info@rithassan.ac.in">
+                info@rithassan.ac.in
+            </a><br>
+
+            Office:
+            <a href="mailto:office@rithassan.ac.in">
+                office@rithassan.ac.in
+            </a><br>
+
+            Admissions:
+            <a href="mailto:info@rithassan.ac.in">
+                info@rithassan.ac.in
+            </a>
+        </p>
+
+        <p>
+            📞 <strong>Phone:</strong><br>
+
+            Admissions:
+            <a href="tel:+917892691110">
+                +91 78926 91110
+            </a><br>
+
+            General Enquiries:
+            <a href="tel:+919019861858">
+                +91 90198 61858
+            </a><br>
+
+            College Office:
+            <a href="tel:08172243180">
+                08172-243180
+            </a><br>
+
+            Registrar:
+            <a href="tel:08172243181">
+                08172-243181
+            </a><br>
+
+            Training & Placements:
+            <a href="tel:+918277274600">
+                +91 82772 74600
+            </a>
+        </p>
+
+        <p>
+            🎓 <strong>Admission Enquiries</strong><br>
+            Contact our college office for course details,
+            admission procedures and other information.
+        </p>
+
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="form-box">
+
+        <h2>Send Us a Message</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('contact') }}">
+
+            <label>Full Name *</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label>Email Address *</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter your phone number"
+            >
+
+            <label>Subject *</label>
+            <input
+                type="text"
+                name="subject"
+                placeholder="Enter subject"
+                required
+            >
+
+            <label>Message *</label>
+            <textarea
+                name="message"
+                placeholder="Write your message here..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        © 2026 Rajeev Institute of Technology, Hassan.
+        All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>

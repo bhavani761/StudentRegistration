@@ -1,18 +1,19 @@
+
 import os
-import pymysql
-from pymysql.cursors import DictCursor
+import psycopg2
+from psycopg2.extras import RealDictCursor
 
 
 def get_connection():
-    return pymysql.connect(
-        host=os.environ.get("MYSQL_HOST", "localhost"),
-        port=int(os.environ.get("MYSQL_PORT", 3306)),
-        user=os.environ.get("MYSQL_USER", "root"),
-        password=os.environ.get("MYSQL_PASSWORD", ""),
-        database=os.environ.get("MYSQL_DATABASE", "studentdb"),
-        cursorclass=DictCursor,
-        charset="utf8mb4",
-        autocommit=False
+    database_url = os.environ.get("DATABASE_URL")
+
+    if not database_url:
+        raise RuntimeError("DATABASE_URL environment variable is missing")
+
+    return psycopg2.connect(
+        database_url,
+        cursor_factory=RealDictCursor,
+        sslmode="require"
     )
 
 
@@ -21,13 +22,12 @@ def create_table():
 
     try:
         with conn.cursor() as cursor:
-
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS students (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    id SERIAL PRIMARY KEY,
                     name VARCHAR(100) NOT NULL,
                     last_name VARCHAR(100),
-                    usn VARCHAR(30) UNIQUE NULL,
+                    usn VARCHAR(30) UNIQUE,
                     email VARCHAR(100) NOT NULL,
                     phone VARCHAR(15) NOT NULL,
                     dob DATE NOT NULL,
@@ -43,38 +43,31 @@ def create_table():
                     nationality VARCHAR(50),
                     parent_name VARCHAR(150),
                     parent_phone VARCHAR(15),
-                    kcet_rank INT NULL,
-                    aadhaar_last4 VARCHAR(4) NULL,
+                    kcet_rank INTEGER,
+                    aadhaar_last4 VARCHAR(4),
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
             """)
 
-            # Add missing columns to an existing table
             columns = {
                 "last_name": "VARCHAR(100)",
                 "tenth_percentage": "DECIMAL(5,2)",
                 "parent_name": "VARCHAR(150)",
                 "parent_phone": "VARCHAR(15)",
-                "kcet_rank": "INT NULL",
-                "aadhaar_last4": "VARCHAR(4) NULL"
+                "kcet_rank": "INTEGER",
+                "aadhaar_last4": "VARCHAR(4)"
             }
 
             for column, data_type in columns.items():
-                cursor.execute("""
-                    SELECT COUNT(*) AS total
-                    FROM INFORMATION_SCHEMA.COLUMNS
-                    WHERE TABLE_SCHEMA = DATABASE()
-                    AND TABLE_NAME = 'students'
-                    AND COLUMN_NAME = %s
-                """, (column,))
-
-                if cursor.fetchone()["total"] == 0:
-                    cursor.execute(
-                        f"ALTER TABLE students ADD COLUMN {column} {data_type}"
-                    )
+                cursor.execute(
+                    f"""
+                    ALTER TABLE students
+                    ADD COLUMN IF NOT EXISTS {column} {data_type}
+                    """
+                )
 
         conn.commit()
-        print("MySQL Student Table Ready Successfully!")
+        print("PostgreSQL Student Table Ready Successfully!")
 
     except Exception:
         conn.rollback()

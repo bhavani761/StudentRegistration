@@ -2,13 +2,20 @@
 import os
 import psycopg2
 from psycopg2.extras import RealDictCursor
+from dotenv import load_dotenv
+
+# Load local .env file
+load_dotenv()
 
 
 def get_connection():
+
     database_url = os.environ.get("DATABASE_URL")
 
     if not database_url:
-        raise RuntimeError("DATABASE_URL environment variable is missing")
+        raise RuntimeError(
+            "DATABASE_URL environment variable is missing"
+        )
 
     return psycopg2.connect(
         database_url,
@@ -18,10 +25,12 @@ def get_connection():
 
 
 def create_table():
+
     conn = get_connection()
 
     try:
         with conn.cursor() as cursor:
+
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS students (
                     id SERIAL PRIMARY KEY,
